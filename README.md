@@ -1,97 +1,141 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# React Native AI Demo - On-Device LLM
 
-# Getting Started
+A React Native application demonstrating on-device Large Language Model (LLM) inference using **llama.rn** with **Llama 3.2 3B** and **SmolVLM2** models in GGUF format.
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+## Features
 
-## Step 1: Start Metro
+✅ **On-Device AI**: Complete privacy - all inference runs locally on your device  
+✅ **Offline Capable**: Works without internet connection once models are downloaded  
+✅ **Llama 3.2 3B**: Fast 3B parameter model for text generation  
+✅ **SmolVLM2** (Coming Soon): Vision-language model for image understanding  
+✅ **Chat Interface**: Real-time streaming responses  
+✅ **Model Management**: Easy download and setup of GGUF models
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+## Prerequisites
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+- Node.js >= 20
+- React Native development environment
+  - For iOS: Xcode 15+, iOS 15.1+ device or simulator
+  - For Android: Android Studio, Android 8.0+ (API 26+) device or emulator
+- CocoaPods (for iOS)
 
-```sh
-# Using npm
-npm start
+## Installation
 
-# OR using Yarn
-yarn start
+1. **Install Dependencies**
+
+   ```bash
+   npm install
+   ```
+
+2. **iOS Setup**
+
+   ```bash
+   cd ios && pod install && cd ..
+   ```
+
+3. **Run the App**
+
+   For iOS:
+
+   ```bash
+   npm run ios
+   ```
+
+   For Android:
+
+   ```bash
+   npm run android
+   ```
+
+## Getting Started
+
+1. **Download Models**
+
+   - Open the app
+   - Navigate to the "Models" tab
+   - Tap "Download" on Llama 3.2 3B (~2GB download)
+   - Wait for the download to complete
+
+2. **Start Chatting**
+   - Navigate to the "Chat" tab
+   - The model will automatically load
+   - Start typing your questions!
+
+## Models
+
+### Llama 3.2 3B Instruct (Q4_K_M)
+
+- **Size**: ~2GB
+- **Type**: Text generation
+- **Use Case**: Fast conversational AI
+- **Source**: [hugging-quants/Llama-3.2-3B-Instruct-Q4_K_M-GGUF](https://huggingface.co/hugging-quants/Llama-3.2-3B-Instruct-Q4_K_M-GGUF)
+
+### SmolVLM2 2.2B Instruct (Q4_K_M) - Coming Soon
+
+- **Size**: ~1.5GB
+- **Type**: Vision + Language
+- **Use Case**: Image understanding and captioning
+- **Source**: [ggml-org/SmolVLM2-2.2B-Instruct-GGUF](https://huggingface.co/ggml-org/SmolVLM2-2.2B-Instruct-GGUF)
+
+## Project Structure
+
+```
+src/
+├── constants/
+│   └── models.ts          # Model configurations and URLs
+├── hooks/
+│   └── useLlama.ts        # React hook for LLM integration
+├── screens/
+│   ├── ChatScreen.tsx     # Chat interface
+│   └── ModelSetupScreen.tsx   # Model download management
+├── services/
+│   ├── llm.ts             # LLM service (model loading, inference)
+│   └── modelDownloader.ts # Model download service
+└── types/
+    └── llm.ts             # TypeScript type definitions
 ```
 
-## Step 2: Build and run your app
+## Performance
 
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
+- **Model Load Time**: 5-15 seconds (varies by device)
+- **Inference Speed**: Depends on device hardware
+  - Flagship devices: Fast, ~10-20 tokens/sec
+  - Mid-range devices: Moderate, ~5-10 tokens/sec
+- **Memory Usage**: ~2-3GB while model is loaded
 
-### Android
+## Troubleshooting
 
-```sh
-# Using npm
-npm run android
+### "Not Ready" Status
 
-# OR using Yarn
-yarn android
-```
+- Ensure you've downloaded the model from the Models tab
+- Try restarting the app
 
-### iOS
+### Slow Performance
 
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
+- Close other apps to free up memory
+- Consider using a more powerful device
+- The Q4_K_M quantization is already optimized for mobile
 
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
+### Download Failed
 
-```sh
-bundle install
-```
+- Check your internet connection
+- Ensure you have enough storage space (need ~4GB free for both models)
+- Try downloading again
 
-Then, and every time you update your native dependencies, run:
+## Technical Stack
 
-```sh
-bundle exec pod install
-```
+- **React Native 0.81.5** (New Architecture enabled)
+- **llama.rn 0.3.4** - React Native bindings for llama.cpp
+- **react-native-fs** - File system access
+- **React Navigation** - Screen navigation
+- **TypeScript** - Type safety
 
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
+## License
 
-```sh
-# Using npm
-npm run ios
+MIT
 
-# OR using Yarn
-yarn ios
-```
+## Acknowledgments
 
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
-
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
-
-## Step 3: Modify your app
-
-Now that you have successfully run the app, let's make changes!
-
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
-
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
-
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
-
-## Congratulations! :tada:
-
-You've successfully run and modified your React Native App. :partying_face:
-
-### Now what?
-
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
-
-# Troubleshooting
-
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
-
-# Learn More
-
-To learn more about React Native, take a look at the following resources:
-
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+- [llama.rn](https://github.com/mybigday/llama.rn) - React Native LLM inference
+- [llama.cpp](https://github.com/ggerganov/llama.cpp) - Efficient LLM inference
+- [Hugging Face](https://huggingface.co/) - Model hosting
